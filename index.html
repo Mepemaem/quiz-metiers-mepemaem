@@ -91,7 +91,7 @@ let lang=localStorage.getItem("mepemaem_lang")||"fr"; if(!I[lang])lang="fr";
 let player=JSON.parse(localStorage.getItem("mepemaem_player")||"null");
 let game=[],idx=0,score=0,answered=0,correctTotal=Number(localStorage.getItem("mepemaem_correct")||0);
 const $=id=>document.getElementById(id);
-function showTab(t){document.querySelectorAll(".tabsec").forEach(e=>e.classList.toggle("on",e.dataset.tab===t));document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===t));window.scrollTo({top:0,behavior:"smooth"})}
+function showTab(t){document.querySelectorAll(".tabsec").forEach(e=>e.classList.toggle("on",e.dataset.tab===t));document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===t));document.querySelector(".nav").scrollIntoView({behavior:"smooth",block:"start"})}
 function setLang(l){lang=l;localStorage.setItem("mepemaem_lang",l);document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";$("project").placeholder=I[l].projectph;
 const D={...I[l],...(APP[l]||{})};document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(D[k])e.textContent=D[k]});
 $("langs").innerHTML=LANGS.map(x=>`<button class="${x[0]===l?'active':''}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join("");renderPlayer();renderWallet();renderBudgets();}
